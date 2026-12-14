@@ -1,0 +1,32 @@
+[project]
+name = "chiyuki-galgame"
+version = "1.0.0"
+description = "缘结绘卷 · 独立运行的日系视觉小说（Galgame）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+    "httpx>=0.24.0",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+    "pillow>=10.0.0",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+galgame = "galgame.cli:main"
+chiyuki-galgame = "galgame.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["galgame*"]
+
+[tool.setuptools.package-data]
+galgame = ["story/*.json", "static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

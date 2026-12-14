@@ -1,0 +1,32 @@
+# 本地配置（含 API Key，绝不入库）
+/config.yaml
+/.env
+.env.*
+
+# 运行时数据：存档、生成图、音效包、TTS 缓存、翻译缓存等
+/data/
+/logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / 前端
+/frontend/node_modules/
+/frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

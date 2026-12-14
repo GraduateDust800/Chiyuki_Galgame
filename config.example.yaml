@@ -1,0 +1,122 @@
+# 缘结绘卷 · 独立配置示例
+# 复制为 config.yaml 并填写你自己的 API Key。
+# 环境变量也可用：OPENAI_API_KEY / OPENAI_BASE_URL、IMAGE_API_KEY / IMAGE_BASE_URL / IMAGE_MODEL、
+# STEPFUN_API_KEY / STEPFUN_BASE_URL。配置文件里的值优先。
+
+enabled: true
+server:
+  host: 0.0.0.0
+  port: 8096
+  open_browser: false
+story:
+  default: default
+  replay_messages: 24
+  offline_reply: （千雪歪了歪头，耳朵轻轻抖了一下）……信号好像有点飘，能再说一次吗？
+character:
+  name: 猫宫千雪
+  display_name: 千雪
+  address_user: 主人
+  voice: ''
+  emotions:
+  - normal
+  - smile
+  - shy
+  - sad
+  - surprised
+  - angry
+  - think
+  sprite_prompt: 银白色及腰长发，毛茸茸的猫耳，耳尖一小撮浅灰绒毛，蓝紫色清澈眼睛， 浅色和风小短裙（白底淡蓝紫碎花），层层荷叶边，红色铃铛项圈与金色小铃铛， 头发上别着白色小花与红色流苏发饰，日系动画立绘，干净构图
+language:
+  ui: zh
+  tts: ja
+llm:
+  provider: custom
+  api_key: ''
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  params:
+    temperature: 0.8
+    max_tokens: 4096
+  timeout: 0
+  max_retries: null
+autodraw:
+  enabled: true
+  api_key: ''
+  base_url: https://api.siliconflow.cn/v1
+  model: Kwai-Kolors/Kolors
+  timeout: 180
+  background_size: 1216x832
+  sprite_size: 896x1152
+  cg_size: 1344x768
+  sprite_cutout: true
+  sprite_key_color: '#00b140'
+  num_inference_steps: 28
+  guidance_scale: 7
+  negative_prompt: lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits,
+    cropped, worst quality, low quality, jpeg artifacts, signature, watermark, username, blurry
+  style_suffix: ，日系视觉小说插画风格，细腻色彩，高质量，干净构图，无文字
+  cg_negative_prompt: ''
+  max_images: 200
+  reuse_similar: true
+  reuse_ratio: 0.72
+  prefetch: true
+  prefetch_backgrounds: 4
+  prefetch_sprites:
+  - normal
+audio:
+  use_blue_archive: true
+  bgm_volume: 0.35
+  sfx_volume: 0.6
+tts:
+  enabled: true
+  # auto = 有 StepFun Key 用 StepFun，否则用 OpenAI 兼容 TTS
+  provider: auto
+  api_key: ''
+  base_url: https://api.stepfun.com/v1
+  model: stepaudio-3-tts
+  voice: yuanqishaonv
+  clone_model: step-tts-2
+  response_format: mp3
+  sample_rate: 24000
+  speed: 1.0
+  volume: 1.0
+  timeout: 60
+  cache_max: 600
+  auto_play: true
+  instruction: 用温柔、轻快、带一点俏皮的少女语气朗读，像在跟喜欢的人说话，语速自然。
+  emotion_instructions:
+    normal: 语气平静温柔。
+    smile: 嘴角带着笑意，声音轻快。
+    happy: 开心得语调上扬，尾音带着笑。
+    shy: 害羞地小声说话，气息有点不稳。
+    sad: 声音低下去，带一点鼻音。
+    surprised: 惊讶地轻轻吸气，语速变快。
+    angry: 鼓起脸颊，语气带着不服气。
+    think: 若有所思地放慢语速。
+    love: 声音软下来，像在耳边低语。
+    question: 带着疑问的上扬尾音。
+    sigh: 轻轻叹气，语气放松。
+  openai_api_key: ''
+  openai_base_url: ''
+  openai_model: ''
+  openai_voice: alloy
+branch:
+  enabled: true
+  max_nodes: 600
+  context_messages: 16
+  options: 5
+  offline_text: （她眨了眨眼，像是在重新组织语言）……唔，那我们换个话题，好不好？
+  scene_change: true
+  scene_reuse_ratio: 0.72
+  cg: true
+  cg_max_hold: 3
+  cg_min_gap: 3
+  refine:
+    enabled: true
+  suggest:
+    enabled: true
+    count: 4
+    offline:
+    - 轻轻握住她的手
+    - 笑着把话题岔开
+    - 什么也不说，安静地看着她
