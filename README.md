@@ -1,6 +1,6 @@
 # 缘结绘卷 · 独立 Galgame 项目
 
-从原 Agent 项目中完整抽出的视觉小说前端与后端，**不依赖任何 Agent 框架即可单独运行**。
+从原 [Agent 项目](https://github.com/GraduateDust800/Chiyuki_Agent)中完整抽出的视觉小说前端与后端，**不依赖任何 Agent 框架即可单独运行**。
 包含剧本、选项分支、存档、AI 自由对话/即兴续写、自动绘图、角色语音、音效与完整的绘卷画廊。
 
 - 后端：Python + FastAPI（独立 HTTP 服务）
